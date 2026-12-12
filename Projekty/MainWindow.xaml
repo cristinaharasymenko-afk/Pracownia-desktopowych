@@ -1,0 +1,246 @@
+﻿<Window x:Class="SerwisRowerowy.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Serwis rowerowy"
+        Height="760"
+        Width="1200"
+        MinHeight="650"
+        MinWidth="950"
+        WindowStartupLocation="CenterScreen"
+        Background="White">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="65"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="45"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Serwis rowerowy"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="Green"/>
+
+                <TextBlock Text="Zarządzanie naprawami i klientami"
+                           FontSize="12"
+                           Foreground="Black"/>
+            </StackPanel>
+
+            <TextBlock Grid.Column="1"
+                       Text="PANEL SERWISU"
+                       VerticalAlignment="Center"
+                       Foreground="CadetBlue"
+                       FontWeight="Bold"/>
+        </Grid>
+        
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="8"
+                Padding="15"
+                Margin="0,0,0,15">
+
+            <StackPanel>
+
+                <TextBlock Text="Przyjmij nowy rower"
+                           FontSize="19"
+                           FontWeight="Bold"
+                           Foreground="Black"
+                           Margin="0,0,0,15"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="1.5*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="5">
+                        <TextBlock Text="Klient"/>
+                        <TextBox x:Name="txtKlient"
+                                 Height="32"
+                                 Margin="0,5,0,5"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="5">
+                        <TextBlock Text="Telefon"/>
+                        <TextBox x:Name="txtTelefon"
+                                 Height="32"
+                                 Margin="0,5,0,5"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Margin="5">
+                        <TextBlock Text="Rower"/>
+                        <TextBox x:Name="txtRower"
+                                 Height="32"
+                                 Margin="0,5,0,5"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="3" Margin="5">
+                        <TextBlock Text="Opis usterki"/>
+                        <TextBox x:Name="txtOpis"
+                                 Height="65"
+                                 Margin="0,5,0,5"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="5,10,5,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Text="Wybierz usługi:"
+                                   Foreground="Black"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,5"/>
+
+                        <ListBox x:Name="lstUslugi"
+                                 Height="105"
+                                 Width="280"
+                                 HorizontalAlignment="Left"
+                                 SelectionMode="Multiple"
+                                 DisplayMemberPath="Nazwa"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="lblKoszt"
+                               Grid.Column="1"
+                               Text="Koszt: 0,00 zł"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="#315F91"
+                               VerticalAlignment="Bottom"
+                               Margin="20,0,25,10"/>
+
+                    <Button x:Name="btnPrzyjmij"
+                            Grid.Column="2"
+                            Content="PRZYJMIJ ROWER"
+                            Width="155"
+                            Height="40"
+                            VerticalAlignment="Bottom"
+                            Background="Green"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            Click="btnPrzyjmij_Click"/>
+
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Wszystkie zlecenia"
+                           FontSize="21"
+                           FontWeight="Bold"
+                           Foreground="Gray"
+                           VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Margin="10,0">
+
+                    <TextBlock Text="Status:"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0"/>
+
+                    <ComboBox x:Name="cmbFiltr"
+                              Width="145"
+                              Height="30"
+                              SelectionChanged="cmbFiltr_SelectionChanged"/>
+                </StackPanel>
+
+                <Button x:Name="btnUsun"
+                        Grid.Column="2"
+                        Content="Usuń zlecenie"
+                        Width="125"
+                        Height="32"
+                        Click="btnUsun_Click"/>
+            </Grid>
+
+            <DataGrid x:Name="dgZlecenia"
+                      Grid.Row="1"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      SelectionMode="Single"
+                      HeadersVisibility="Column"
+                      Background="White"
+                      RowBackground="White"
+                      GridLinesVisibility="Horizontal">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="Numer"
+                                        Binding="{Binding Numer}"
+                                        Width="55"/>
+
+                    <DataGridTextColumn Header="Klient"
+                                        Binding="{Binding Klient}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Telefon"
+                                        Binding="{Binding Telefon}"
+                                        Width="110"/>
+
+                    <DataGridTextColumn Header="Rower"
+                                        Binding="{Binding Rower}"
+                                        Width="110"/>
+
+                    <DataGridTextColumn Header="Opis naprawy"
+                                        Binding="{Binding Opis}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Data przyjęcia"
+                                        Binding="{Binding DataPrzyjecia, StringFormat=dd.MM.yyyy}"
+                                        Width="110"/>
+
+                    <DataGridTextColumn Header="Koszt"
+                                        Binding="{Binding Koszt, StringFormat={}{0:N2} zł}"
+                                        Width="90"/>
+
+                    <DataGridTextColumn Header="Status"
+                                        Binding="{Binding Status}"
+                                        Width="110"/>
+
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <Border Grid.Row="3"
+                Background="#EAF4FF"
+                CornerRadius="5"
+                Padding="10"
+                Margin="0,12,0,0">
+
+            <TextBlock x:Name="lblPodsumowanie"
+                       Text="Nieodebrane zlecenia: 0"
+                       Foreground="#315F91"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+
+        </Border>
+    </Grid>
+</Window>
