@@ -1,0 +1,47 @@
+﻿<Window x:Class="Sprawdzian.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Sprawdzian"
+        mc:Ignorable="d"
+   Title="MainWindow" Height="484" Width="725">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="21*"/>
+            <ColumnDefinition Width="179*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Margin="0,0,41,0"/>
+
+        <StackPanel Grid.Column="1" Margin="310,10,28,10">
+            <TextBlock FontSize="24" Margin="0,0,0,8" Width="250">
+<Run Text="Wpisz "/><Run Language="pl-pl" Text="plany:"/>
+            </TextBlock>
+            <TextBox x:Name="TitleTextBox" Height="40" FontSize="16"
+VerticalContentAlignment="Center" Margin="0,0,0,24" />
+
+            <TextBlock FontSize="24" Margin="0,0,0,8" Width="245">
+<Run Text="Termin"/><Run Language="pl-pl" Text=":"/>
+            </TextBlock>
+            <DatePicker x:Name="DueDateDatePicker" Height="40" FontSize="16"
+VerticalContentAlignment="Center" Margin="0,0,0,24" />
+
+            <Button Content="Dostosuj" Width="140" Height="40" FontSize="16"
+Click="DostosujButton_Click" />
+        </StackPanel>
+
+        <ListView x:Name="TasksListView"
+ItemsSource="{Binding Tasks}" HorizontalAlignment="Left" Width="315" Margin="36,0,0,0" Grid.ColumnSpan="2">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                        <TextBlock Text=" Zaplanowana data " />
+                        <TextBlock Text="{Binding DueDate, StringFormat=d}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Window>
